@@ -1,0 +1,28 @@
+# One command to run everything:  docker compose up --build
+#
+# The trial database stays on your Neon cloud Postgres (DATABASE_URL in .env),
+# so there is no postgres service here — just the backend API and the frontend.
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: Dockerfile.backend
+    env_file: .env
+    ports:
+      - "8000:8000"
+    volumes:
+      # persist downloaded MedCPT models between runs
+      - ./.hf_cache:/root/.cache/huggingface
+
+  frontend:
+    build:
+      context: .
+      dockerfile: Dockerfile.frontend
+    environment:
+      # The frontend proxies /api/* to the backend container (same-origin in the
+      # browser). No NEXT_PUBLIC_API_URL needed.
+      - BACKEND_URL=http://backend:8000
+    ports:
+      - "3000:3000"
+    depends_on:
+      - backend
