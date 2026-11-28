@@ -1,0 +1,56 @@
+[
+  {
+    "year": "2021",
+    "topics": 75,
+    "pool_coverage": 0.9994,
+    "judged_pairs": 35832,
+    "scored_pairs": 35810,
+    "methods": {
+      "bm25": {
+        "recip_rank": 0.5787,
+        "P_10": 0.4013,
+        "ndcg_cut_5": 0.2814,
+        "ndcg_cut_10": 0.2829
+      },
+      "biencoder": {
+        "recip_rank": 0.7088,
+        "P_10": 0.5813,
+        "ndcg_cut_5": 0.4361,
+        "ndcg_cut_10": 0.4199
+      },
+      "crossencoder": {
+        "recip_rank": 0.9156,
+        "P_10": 0.7853,
+        "ndcg_cut_5": 0.585,
+        "ndcg_cut_10": 0.5794
+      }
+    }
+  },
+  {
+    "year": "2022",
+    "topics": 50,
+    "pool_coverage": 0.9998,
+    "judged_pairs": 35394,
+    "scored_pairs": 35388,
+    "methods": {
+      "bm25": {
+        "recip_rank": 0.4628,
+        "P_10": 0.278,
+        "ndcg_cut_5": 0.2219,
+        "ndcg_cut_10": 0.2263
+      },
+      "biencoder": {
+        "recip_rank": 0.5055,
+        "P_10": 0.366,
+        "ndcg_cut_5": 0.2794,
+        "ndcg_cut_10": 0.2802
+      },
+      "crossencoder": {
+        "recip_rank": 0.8554,
+        "P_10": 0.684,
+        "ndcg_cut_5": 0.6245,
+        "ndcg_cut_10": 0.5924
+      }
+    }
+  }
+]

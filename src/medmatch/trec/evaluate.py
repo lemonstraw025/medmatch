@@ -185,13 +185,16 @@ def evaluate_year(models: Models, year: str, trials: dict[str, dict]) -> dict:
     for m in METHODS:
         _write_run(RUNS_DIR / f"{year}_{m}.run", runs[m], m)
 
-    # score every run with trec_eval
-    evaluator = pytrec_eval.RelevanceEvaluator(qrels, MEASURES)
+    # score every run with trec_eval. NOTE: a RelevanceEvaluator with a
+    # multi-cutoff measure (ndcg_cut.5,10) is single-use — reusing it across
+    # methods drops the extra cutoffs on later calls — so build a fresh one
+    # per method.
     results = {"year": year, "topics": len(topics),
                "pool_coverage": round(covered_pairs / max(total_pairs, 1), 4),
                "judged_pairs": total_pairs, "scored_pairs": covered_pairs,
                "methods": {}}
     for m in METHODS:
+        evaluator = pytrec_eval.RelevanceEvaluator(qrels, MEASURES)
         per_topic = evaluator.evaluate(runs[m])
         agg: dict[str, float] = {}
         for metrics in per_topic.values():

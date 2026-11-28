@@ -61,4 +61,30 @@ run files are git-ignored (regenerable); the results tables below are committed.
 
 ## Results
 
-See [`results/metrics.md`](results/metrics.md) (and `results/metrics.json`).
+Averaged over topics; pool coverage ~100% of judged pairs.
+
+### TREC 2021 — 75 topics
+
+| Method | NDCG@10 | NDCG@5 | P@10 | MRR |
+|---|---|---|---|---|
+| BM25 (lexical) | 0.2829 | 0.2814 | 0.4013 | 0.5787 |
+| MedCPT bi-encoder | 0.4199 | 0.4361 | 0.5813 | 0.7088 |
+| **MedCPT cross-encoder** | **0.5794** | **0.5850** | **0.7853** | **0.9156** |
+
+### TREC 2022 — 50 topics
+
+| Method | NDCG@10 | NDCG@5 | P@10 | MRR |
+|---|---|---|---|---|
+| BM25 (lexical) | 0.2263 | 0.2219 | 0.2780 | 0.4628 |
+| MedCPT bi-encoder | 0.2802 | 0.2794 | 0.3660 | 0.5055 |
+| **MedCPT cross-encoder** | **0.5924** | **0.6245** | **0.6840** | **0.8554** |
+
+**Takeaway:** the cross-encoder reranker roughly doubles BM25's NDCG@10 and the
+bi-encoder's P@10, with MRR ~0.86–0.92 — the first eligible trial is typically
+ranked first or second. This quantifies what the cross-encoder buys over the
+cheaper BM25/bi-encoder stages (useful when deciding what to run on a
+resource-constrained deployment).
+
+Regenerate these tables from the committed inputs with
+`uv run python -m medmatch.trec.evaluate`; raw numbers are in
+[`results/metrics.md`](results/metrics.md) and `results/metrics.json`.

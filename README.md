@@ -121,6 +121,33 @@ Covers the age parser, profile update rules (corrections, "not sure", form
 fields never changed by the LLM), scoring rules, question selection, and API
 smoke tests with the LLM/search mocked.
 
+## Evaluation (TREC Clinical Trials)
+
+The retrieval models are benchmarked on the **TREC Clinical Trials track** (2021
++ 2022). Because MedMatch's corpus is recruiting-only and overlaps the official
+judgment pools by just ~2–3%, this is a **pooled re-ranking** evaluation (the
+standard way rerankers are measured): for each topic we rank its officially-judged
+trials and score the ranking with `trec_eval`. Pool coverage is ~100% of judged
+pairs. Metrics are averaged over topics.
+
+**NDCG@10 (↑ better):**
+
+| Method | TREC 2021 (75 topics) | TREC 2022 (50 topics) |
+|---|---|---|
+| BM25 (lexical baseline) | 0.283 | 0.226 |
+| MedCPT bi-encoder | 0.420 | 0.280 |
+| **MedCPT cross-encoder** (the app's reranker) | **0.579** | **0.592** |
+
+The cross-encoder roughly **doubles** BM25's NDCG@10 and lifts mean reciprocal
+rank to 0.92 / 0.86 — i.e. the first eligible trial is usually ranked first or
+second. Full tables (NDCG@5, P@10, MRR) and the reproduce steps are in
+[`eval/README.md`](eval/README.md).
+
+```bash
+uv run python -m medmatch.trec.fetch_trials   # one-time: fetch judged trials
+uv run python -m medmatch.trec.evaluate       # run the benchmark
+```
+
 ## API
 
 - `POST /session` — intake form → session + filtered results
